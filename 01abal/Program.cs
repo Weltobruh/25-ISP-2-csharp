@@ -1,31 +1,65 @@
-﻿Person person = new Person("Tom Pearl");
-Console.WriteLine(person.Name);
-person.Print();
-class Person
+﻿Console.Write("Введите массу:");
+double m = double.Parse(Console.ReadLine()!);
+Console.Write("Введите скорость:");
+double s = double.Parse(Console.ReadLine()!);
+Body body = new Body(m, s);
+body.Print();
+
+Console.Write("Введитеы высоту:");
+double h = double.Parse(Console.ReadLine()!);
+FlyBody flyBody = new FlyBody(m, s, h);
+flyBody.Print();
+
+class Body
 {
-    private string _name = "";
-    public string Name
+    private double weight;
+    public double Weight
     {
-        get { return _name; }
-        set { _name = value; }
+        get { return weight; }
+        set { if (value > 0) weight = value; }
     }
-    public Person(string _n)
+    private double speed;
+    public double Speed
     {
-        _name = _n;
+        private get { return speed; }
+        set { speed = value; }
+    }
+    public Body(double _w, double _s)
+    {
+        Weight = _w;
+        Speed = _s;
+    }
+    private double Energy()
+    {
+        return weight * speed * speed / 2;
     }
     public void Print()
     {
-        Console.WriteLine(Name);
+        Console.WriteLine($"Тело массой {weight}, двигающееся со скоростью {speed} имеет кинетическую энергию {Energy()} Дж");
     }
+
 }
 
-class Employee : Person
+class FlyBody : Body
 {
-
-    public string Company { get; set; }
-    public Employee(string _n, string _c) : base(_n)
+    private double height;
+    public double Height
     {
-        Company = _c;
+        get { return height; }
+        set { height = value; }
     }
-
+    public FlyBody(double _w, double _s, double _h) : base(_w, _s)
+    {
+        Height = _h;
+    }
+    private double PotencialEnergy()
+    {
+        const double g = 9.8;
+        return Weight * g * Height;
+    }
+    public new void Print()
+    {
+        base.Print();
+        Console.WriteLine($"Потенциальная энергия тела на высоте {Height}:{PotencialEnergy()} Дж");
+    }
 }
