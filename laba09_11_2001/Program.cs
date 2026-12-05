@@ -18,7 +18,6 @@ int y = int.Parse(Console.ReadLine()!);
 Date userDate = new Date(d, m, y);
 userDate.Print();
 
-// --- Добавленная демонстрация класса-потомка ---
 Console.WriteLine("\n--- Демонстрация класса-потомка (Список друзей) ---");
 Console.Write("Введите ФИО друга: ");
 string fio = Console.ReadLine()!;
@@ -37,7 +36,6 @@ int bYear = int.Parse(Console.ReadLine()!);
 
 Friend friend = new Friend(fio, phone, bDay, bMonth, bYear);
 Console.WriteLine("\n" + friend.GetFriendInfo());
-// --------------------------------------------------
 
 class Date
 {
@@ -140,32 +138,23 @@ class Date
         Console.WriteLine($"После увеличения на 5 дней: {GetInfo()}");
     }
 }
-
-// --- Класс-потомок (добавлен в конец файла) ---
 class Friend : Date
 {
     public string FullName { get; set; }
     public string Phone { get; set; }
 
-    // Конструктор
     public Friend(string fullName, string phone, int day, int month, int year)
         : base(day, month, year)
     {
         FullName = fullName;
         Phone = phone;
     }
-
-    // Функция обработки данных: количество дней до очередного дня рождения
     public int DaysUntilBirthday()
     {
         DateTime today = DateTime.Today;
         int targetYear = today.Year;
-
-        // Корректировка, если человек родился 29 февраля, а год не високосный
         int targetDay = (Month == 2 && Day == 29 && !DateTime.IsLeapYear(targetYear)) ? 28 : Day;
         DateTime nextBirthday = new DateTime(targetYear, Month, targetDay);
-
-        // Если день рождения в этом году уже прошел, берем следующий год
         if (nextBirthday < today)
         {
             targetYear++;
@@ -176,7 +165,6 @@ class Friend : Date
         return (nextBirthday - today).Days;
     }
 
-    // Функция формирования строки информации об объекте
     public string GetFriendInfo()
     {
         int daysLeft = DaysUntilBirthday();
