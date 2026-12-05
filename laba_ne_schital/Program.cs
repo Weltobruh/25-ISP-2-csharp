@@ -57,36 +57,58 @@
 //}
 
 // 12 вариант. базовый уровень
+//try
+//{
+//    Console.Write("Введите число: ");
+//    double x = double.Parse(Console.ReadLine());
+//    switch (x)
+//    {
+//        case 1:
+//            {
+//                double a = 45, b = 13, c = -23;
+//                double min = Math.Min(a, Math.Min(b, c));
+//                Console.WriteLine($"Наименьшее число: {min}");
+//            }
+//            break;
+//        case 2:
+//            {
+//                double a = -31, b = 65, c = 12;
+//                double min = Math.Min(a, Math.Min(b, c));
+//                Console.WriteLine($"Наименьшее число: {min}");
+//            }
+//            break;
+//        case 3:
+//            {
+//                double a = 52, b = -1, c = -33;
+//                double min = Math.Min(a, Math.Min(b, c));
+//                Console.WriteLine($"Наименьшее число: {min}");
+//            }
+//            break;
+//    }
+//}
+//catch (Exception ex)
+//{
+//    Console.WriteLine(ex.Message); 
+//}
+
 try
 {
-    Console.Write("Введите число: ");
-    double x = double.Parse(Console.ReadLine());
-    switch (x)
+    Console.Write("Введите координату x: ");
+    double x = double.Parse(Console.ReadLine()!);
+
+    Console.Write("Введите координату y: ");
+    double y = double.Parse(Console.ReadLine()!);
+
+    if (y >= -2 && y <= 2 - x * x)
     {
-        case 1:
-            {
-                double a = 45, b = 13, c = -23;
-                double min = Math.Min(a, Math.Min(b, c));
-                Console.WriteLine($"Наименьшее число: {min}");
-            }
-            break;
-        case 2:
-            {
-                double a = -31, b = 65, c = 12;
-                double min = Math.Min(a, Math.Min(b, c));
-                Console.WriteLine($"Наименьшее число: {min}");
-            }
-            break;
-        case 3:
-            {
-                double a = 52, b = -1, c = -33;
-                double min = Math.Min(a, Math.Min(b, c));
-                Console.WriteLine($"Наименьшее число: {min}");
-            }
-            break;
+        Console.WriteLine("Точка A предналежит");
+    }
+    else
+    {
+        Console.WriteLine("Точка A не предналежит");
     }
 }
 catch (Exception ex)
 {
-    Console.WriteLine(ex.Message); 
+    Console.WriteLine(ex.Message);
 }
